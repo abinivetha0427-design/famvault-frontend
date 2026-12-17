@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BrowserRouter,
   Navigate,
@@ -27,9 +27,54 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+/** Full-screen welcome shown while the app opens. */
+function SplashScreen() {
   return (
-    <BrowserRouter>
+    <div
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 9999,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'linear-gradient(135deg, #0f766e, #0b3b45)',
+        color: '#ffffff',
+        textAlign: 'center',
+      }}
+    >
+      <style>{`
+        @keyframes splashIn {
+          from { opacity: 0; transform: scale(0.85); }
+          to { opacity: 1; transform: scale(1); }
+        }
+      `}</style>
+      <div style={{ animation: 'splashIn 0.8s ease-out' }}>
+        <div style={{ fontSize: 72 }}>🔐</div>
+        <h1 style={{ margin: '12px 0 4px', fontSize: 44, color: '#e3ae4a' }}>
+          FamVault
+        </h1>
+        <p style={{ margin: 0, fontSize: 18 }}>Family Document Locker</p>
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowSplash(false), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (showSplash) {
+    return <SplashScreen />;
+  }
+
+  return (
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollToTop />
       <ToastProvider>
         <SessionProvider>

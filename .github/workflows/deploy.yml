@@ -35,6 +35,9 @@ jobs:
         env:
           VITE_API_URL: https://famvault-backend-production.up.railway.app
 
+      - name: Add reload fallback
+        run: cp dist/index.html dist/404.html
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
